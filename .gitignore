@@ -1,0 +1,17 @@
+node_modules/
+npm-debug.log
+uploads/
+*.log
+.DS_Store
+.env
+backend/database.db
+android/.gradle/
+android/build/
+android/app/build/
+android/.idea/
+.gradle/
+build/
+dist/
+*.apk
+!downloads/*.apk
+realplay.jks
