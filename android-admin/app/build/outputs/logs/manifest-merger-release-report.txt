@@ -1,0 +1,60 @@
+-- Merging decision tree log ---
+manifest
+ADDED from E:\PlayClashClone\android-admin\app\src\main\AndroidManifest.xml:1:1-11:12
+INJECTED from E:\PlayClashClone\android-admin\app\src\main\AndroidManifest.xml:1:1-11:12
+INJECTED from E:\PlayClashClone\android-admin\app\src\main\AndroidManifest.xml:1:1-11:12
+INJECTED from E:\PlayClashClone\android-admin\app\src\main\AndroidManifest.xml:1:1-11:12
+	package
+		ADDED from E:\PlayClashClone\android-admin\app\src\main\AndroidManifest.xml:1:70-98
+		INJECTED from E:\PlayClashClone\android-admin\app\src\main\AndroidManifest.xml
+	android:versionName
+		INJECTED from E:\PlayClashClone\android-admin\app\src\main\AndroidManifest.xml
+	android:versionCode
+		INJECTED from E:\PlayClashClone\android-admin\app\src\main\AndroidManifest.xml
+	xmlns:android
+		ADDED from E:\PlayClashClone\android-admin\app\src\main\AndroidManifest.xml:1:11-69
+uses-permission#android.permission.INTERNET
+ADDED from E:\PlayClashClone\android-admin\app\src\main\AndroidManifest.xml:2:5-67
+	android:name
+		ADDED from E:\PlayClashClone\android-admin\app\src\main\AndroidManifest.xml:2:22-64
+application
+ADDED from E:\PlayClashClone\android-admin\app\src\main\AndroidManifest.xml:3:5-10:19
+INJECTED from E:\PlayClashClone\android-admin\app\src\main\AndroidManifest.xml:3:5-10:19
+	android:extractNativeLibs
+		INJECTED from E:\PlayClashClone\android-admin\app\src\main\AndroidManifest.xml
+	android:label
+		ADDED from E:\PlayClashClone\android-admin\app\src\main\AndroidManifest.xml:3:45-76
+	android:icon
+		ADDED from E:\PlayClashClone\android-admin\app\src\main\AndroidManifest.xml:3:77-111
+	android:allowBackup
+		ADDED from E:\PlayClashClone\android-admin\app\src\main\AndroidManifest.xml:3:18-44
+	android:theme
+		ADDED from E:\PlayClashClone\android-admin\app\src\main\AndroidManifest.xml:3:112-159
+	android:networkSecurityConfig
+		ADDED from E:\PlayClashClone\android-admin\app\src\main\AndroidManifest.xml:3:196-256
+	android:usesCleartextTraffic
+		ADDED from E:\PlayClashClone\android-admin\app\src\main\AndroidManifest.xml:3:160-195
+activity#com.realplay.admin.AdminActivity
+ADDED from E:\PlayClashClone\android-admin\app\src\main\AndroidManifest.xml:4:9-9:20
+	android:exported
+		ADDED from E:\PlayClashClone\android-admin\app\src\main\AndroidManifest.xml:4:49-72
+	android:name
+		ADDED from E:\PlayClashClone\android-admin\app\src\main\AndroidManifest.xml:4:19-48
+intent-filter#action:name:android.intent.action.MAIN+category:name:android.intent.category.LAUNCHER
+ADDED from E:\PlayClashClone\android-admin\app\src\main\AndroidManifest.xml:5:13-8:29
+action#android.intent.action.MAIN
+ADDED from E:\PlayClashClone\android-admin\app\src\main\AndroidManifest.xml:6:17-69
+	android:name
+		ADDED from E:\PlayClashClone\android-admin\app\src\main\AndroidManifest.xml:6:25-66
+category#android.intent.category.LAUNCHER
+ADDED from E:\PlayClashClone\android-admin\app\src\main\AndroidManifest.xml:7:17-77
+	android:name
+		ADDED from E:\PlayClashClone\android-admin\app\src\main\AndroidManifest.xml:7:27-74
+uses-sdk
+INJECTED from E:\PlayClashClone\android-admin\app\src\main\AndroidManifest.xml reason: use-sdk injection requested
+INJECTED from E:\PlayClashClone\android-admin\app\src\main\AndroidManifest.xml
+INJECTED from E:\PlayClashClone\android-admin\app\src\main\AndroidManifest.xml
+	android:targetSdkVersion
+		INJECTED from E:\PlayClashClone\android-admin\app\src\main\AndroidManifest.xml
+	android:minSdkVersion
+		INJECTED from E:\PlayClashClone\android-admin\app\src\main\AndroidManifest.xml

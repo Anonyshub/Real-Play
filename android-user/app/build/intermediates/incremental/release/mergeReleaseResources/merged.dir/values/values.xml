@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="gold">#C9A86A</color>
+    <color name="navy">#0B1426</color>
+    <string name="app_name">Real Play</string>
+    <style name="Theme.RealPlay" parent="android:Theme.NoTitleBar"/>
+</resources>

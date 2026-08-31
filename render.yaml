@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: realplay
+    env: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node backend/server.js
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DATABASE_PATH
+        value: /tmp/database.db
+    healthCheckPath: /api/health

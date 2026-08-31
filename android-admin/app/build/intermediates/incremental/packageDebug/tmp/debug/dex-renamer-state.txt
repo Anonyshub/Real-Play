@@ -1,0 +1,7 @@
+#Mon Aug 31 11:36:39 IST 2026
+base.0=E\:\\PlayClashClone\\android-admin\\app\\build\\intermediates\\dex\\debug\\mergeProjectDexDebug\\0\\classes.dex
+base.1=E\:\\PlayClashClone\\android-admin\\app\\build\\intermediates\\dex\\debug\\mergeProjectDexDebug\\13\\classes.dex
+path.0=0/classes.dex
+path.1=13/classes.dex
+renamed.0=classes.dex
+renamed.1=classes2.dex

@@ -1,0 +1,50 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    package="com.realplay.admin"
+4    android:versionCode="1"
+5    android:versionName="1.0" >
+6
+7    <uses-sdk
+8        android:minSdkVersion="21"
+9        android:targetSdkVersion="34" />
+10
+11    <uses-permission android:name="android.permission.INTERNET" />
+11-->E:\PlayClashClone\android-admin\app\src\main\AndroidManifest.xml:2:5-67
+11-->E:\PlayClashClone\android-admin\app\src\main\AndroidManifest.xml:2:22-64
+12
+13    <application
+13-->E:\PlayClashClone\android-admin\app\src\main\AndroidManifest.xml:3:5-10:19
+14        android:allowBackup="true"
+14-->E:\PlayClashClone\android-admin\app\src\main\AndroidManifest.xml:3:18-44
+15        android:debuggable="true"
+16        android:extractNativeLibs="true"
+17        android:icon="@mipmap/ic_launcher"
+17-->E:\PlayClashClone\android-admin\app\src\main\AndroidManifest.xml:3:77-111
+18        android:label="Real Play Admin"
+18-->E:\PlayClashClone\android-admin\app\src\main\AndroidManifest.xml:3:45-76
+19        android:networkSecurityConfig="@xml/network_security_config"
+19-->E:\PlayClashClone\android-admin\app\src\main\AndroidManifest.xml:3:196-256
+20        android:theme="@android:style/Theme.NoTitleBar"
+20-->E:\PlayClashClone\android-admin\app\src\main\AndroidManifest.xml:3:112-159
+21        android:usesCleartextTraffic="true" >
+21-->E:\PlayClashClone\android-admin\app\src\main\AndroidManifest.xml:3:160-195
+22        <activity
+22-->E:\PlayClashClone\android-admin\app\src\main\AndroidManifest.xml:4:9-9:20
+23            android:name="com.realplay.admin.AdminActivity"
+23-->E:\PlayClashClone\android-admin\app\src\main\AndroidManifest.xml:4:19-48
+24            android:exported="true" >
+24-->E:\PlayClashClone\android-admin\app\src\main\AndroidManifest.xml:4:49-72
+25            <intent-filter>
+25-->E:\PlayClashClone\android-admin\app\src\main\AndroidManifest.xml:5:13-8:29
+26                <action android:name="android.intent.action.MAIN" />
+26-->E:\PlayClashClone\android-admin\app\src\main\AndroidManifest.xml:6:17-69
+26-->E:\PlayClashClone\android-admin\app\src\main\AndroidManifest.xml:6:25-66
+27
+28                <category android:name="android.intent.category.LAUNCHER" />
+28-->E:\PlayClashClone\android-admin\app\src\main\AndroidManifest.xml:7:17-77
+28-->E:\PlayClashClone\android-admin\app\src\main\AndroidManifest.xml:7:27-74
+29            </intent-filter>
+30        </activity>
+31    </application>
+32
+33</manifest>

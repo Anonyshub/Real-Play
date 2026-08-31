@@ -1,0 +1,4 @@
+#Mon Aug 31 12:42:47 IST 2026
+base.0=E\:\\PlayClashClone\\android-user\\app\\build\\intermediates\\dex\\release\\mergeDexRelease\\classes.dex
+path.0=classes.dex
+renamed.0=classes.dex

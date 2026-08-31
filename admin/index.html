@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Real Play - Admin Panel</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--navy:#0B1426;--navy2:#111E36;--navy3:#1A2B4A;--gold:#C9A86A;--gold2:#E8C08A;--line:#1E3358;--text:#E2E8F0;--muted:#94A3B8;--success:#10B981;--danger:#EF4444;--warn:#F59E0B}
+body{font-family:'Inter',system-ui,-apple-system,sans-serif;background:#0B1426;color:var(--text);min-height:100vh}
+a{color:inherit;text-decoration:none}
+/* login */
+.login-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;background:radial-gradient(800px 400px at 50% 0%, #1A2B4A 0%, #0B1426 60%)}
+.login-card{width:400px;background:#111E36;border:1px solid #1E3358;border-radius:16px;padding:36px;box-shadow:0 20px 60px rgba(0,0,0,0.5)}
+.logo{display:flex;align-items:center;gap:12px;margin-bottom:28px}
+.logo-mark{width:44px;height:44px;background:linear-gradient(135deg,#C9A86A 0%,#8B6F47 100%);border-radius:11px;display:flex;align-items:center;justify-content:center;font-family:'Manrope',sans-serif;font-weight:700;font-size:18px;color:#0B1426;letter-spacing:-0.5px}
+.logo-text h1{font-family:'Manrope',sans-serif;font-size:20px;font-weight:700;letter-spacing:-0.5px;color:#F1F5F9}
+.logo-text p{font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:#64748B;font-weight:600;margin-top:1px}
+.login-card h2{font-size:22px;font-weight:600;margin-bottom:6px}
+.login-card .sub{color:var(--muted);font-size:13px;margin-bottom:22px}
+.input{width:100%;background:#0B1426;border:1px solid #1E3358;border-radius:10px;padding:12px 14px;color:#E2E8F0;font-size:14px;outline:none;transition:border .2s}
+.input:focus{border-color:#C9A86A}
+.btn{width:100%;background:linear-gradient(135deg,#C9A86A 0%,#B8935A 100%);color:#0B1426;border:none;border-radius:10px;padding:12px;font-weight:600;font-size:14px;cursor:pointer;transition:opacity .2s}
+.btn:hover{opacity:0.9}
+.btn-ghost{background:#1A2B4A;color:#E2E8F0;border:1px solid #1E3358}
+.btn-sm{padding:7px 12px;font-size:12px;border-radius:8px;width:auto}
+.badge{font-size:10px;letter-spacing:0.6px;text-transform:uppercase;font-weight:600;padding:3px 8px;border-radius:20px}
+.b-upcoming{background:rgba(59,130,246,0.15);color:#60A5FA;border:1px solid rgba(59,130,246,0.25)}
+.b-ongoing{background:rgba(16,185,129,0.15);color:#34D399;border:1px solid rgba(16,185,129,0.25)}
+.b-result{background:rgba(148,163,184,0.15);color:#94A3B8;border:1px solid rgba(148,163,184,0.2)}
+/* layout */
+.app{display:none;min-height:100vh}
+.app.active{display:flex}
+.sidebar{width:260px;background:#0F1B2F;border-right:1px solid #1E3358;display:flex;flex-direction:column;position:sticky;top:0;height:100vh}
+.side-head{padding:22px 20px;border-bottom:1px solid #1E3358}
+.side-nav{padding:14px 10px;flex:1;overflow:auto}
+.nav-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;font-size:13px;font-weight:500;color:#94A3B8;cursor:pointer;transition:.15s;margin-bottom:2px}
+.nav-item:hover{background:#1A2B4A;color:#E2E8F0}
+.nav-item.active{background:#1A2B4A;color:#C9A86A;border:1px solid rgba(201,168,106,0.2)}
+.nav-item span{font-size:16px;width:20px;text-align:center}
+.side-foot{padding:14px 12px;border-top:1px solid #1E3358}
+.main{flex:1;min-width:0;background:#0B1426}
+.topbar{height:60px;background:#0F1B2F;border-bottom:1px solid #1E3358;display:flex;align-items:center;justify-content:space-between;padding:0 26px;position:sticky;top:0;z-index:10}
+.topbar h2{font-size:16px;font-weight:600}
+.top-actions{display:flex;gap:10px;align-items:center}
+.card{background:#111E36;border:1px solid #1E3358;border-radius:14px;padding:20px}
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+.stat .label{font-size:11px;letter-spacing:0.8px;text-transform:uppercase;color:#64748B;font-weight:600}
+.stat .value{font-size:24px;font-weight:700;margin-top:6px;font-family:'Manrope',sans-serif}
+.stat .sub{font-size:12px;color:#64748B;margin-top:4px}
+.table{width:100%;border-collapse:collapse}
+.table th{font-size:10px;letter-spacing:0.7px;text-transform:uppercase;color:#64748B;font-weight:600;text-align:left;padding:10px 12px;border-bottom:1px solid #1E3358}
+.table td{padding:12px;font-size:13px;border-bottom:1px solid rgba(30,51,88,0.6)}
+.table tr:hover td{background:rgba(26,43,74,0.4)}
+.tabs{display:flex;gap:6px;background:#0F1B2F;border:1px solid #1E3358;border-radius:10px;padding:4px;width:fit-content;margin-bottom:16px}
+.tab{padding:7px 14px;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;color:#94A3B8}
+.tab.active{background:#1A2B4A;color:#C9A86A;border:1px solid rgba(201,168,106,0.2)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form-group{margin-bottom:12px}
+.form-group label{font-size:11px;letter-spacing:0.6px;text-transform:uppercase;color:#94A3B8;font-weight:600;display:block;margin-bottom:6px}
+.modal{position:fixed;inset:0;background:rgba(2,6,16,0.7);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;z-index:50;padding:20px}
+.modal.active{display:flex}
+.modal-box{width:560px;max-height:90vh;overflow:auto;background:#111E36;border:1px solid #1E3358;border-radius:16px;padding:22px}
+@media(max-width:900px){.sidebar{position:fixed;left:-260px;z-index:40;transition:.3s}.sidebar.open{left:0}.stat-grid{grid-template-columns:1fr 1fr}.form-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="loginView" class="login-wrap">
+  <div class="login-card">
+    <div class="logo">
+      <div class="logo-mark">RP</div>
+      <div class="logo-text"><h1>Real Play</h1><p>Admin Console</p></div>
+    </div>
+    <h2>Welcome back</h2>
+    <p class="sub">Sign in to manage tournaments, users and payouts.</p>
+    <div class="form-group"><label>Username</label><input id="aUser" class="input" value="admin" placeholder="admin"></div>
+    <div class="form-group"><label>Password</label><input id="aPass" type="password" class="input" value="admin123" placeholder="••••••••"></div>
+    <button onclick="adminLogin()" class="btn" style="margin-top:6px">Sign In</button>
+    <p id="loginErr" style="color:#EF4444;font-size:13px;margin-top:10px;display:none"></p>
+    <p style="font-size:11px;color:#475569;margin-top:14px;text-align:center">Default: admin / admin123 — change after first login</p>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="appView" class="app">
+  <div class="sidebar" id="sidebar">
+    <div class="side-head">
+      <div class="logo" style="margin:0"><div class="logo-mark">RP</div><div class="logo-text"><h1>Real Play</h1><p>Admin Panel</p></div></div>
+    </div>
+    <div class="side-nav">
+      <div class="nav-item active" onclick="switchTab('dash')"><span>◧</span> Dashboard</div>
+      <div class="nav-item" onclick="switchTab('tournaments')"><span>⚔</span> Tournaments</div>
+      <div class="nav-item" onclick="switchTab('users')"><span>◐</span> Users</div>
+      <div class="nav-item" onclick="switchTab('withdraws')"><span>₹</span> Withdraw Requests</div>
+      <div class="nav-item" onclick="switchTab('deposits')"><span>⬇</span> Deposits / UTR</div>
+      <div class="nav-item" onclick="switchTab('leaderboard')"><span>🏆</span> Leaderboard</div>
+      <div class="nav-item" onclick="switchTab('push')"><span>🔔</span> Push Notification</div>
+      <div class="nav-item" onclick="switchTab('settings')"><span>⚙</span> Settings</div>
+    </div>
+    <div class="side-foot">
+      <div style="font-size:12px;color:#94A3B8;margin-bottom:8px">UPI: shubhamsehrawatoffical@oksbi</div>
+      <button onclick="logout()" class="btn btn-ghost" style="width:100%">Logout</button>
+    </div>
+  </div>
+
+  <div class="main">
+    <div class="topbar">
+      <div style="display:flex;gap:12px;align-items:center">
+        <button onclick="document.getElementById('sidebar').classList.toggle('open')" style="display:none" id="menuBtn" class="btn btn-ghost btn-sm">☰</button>
+        <h2 id="pageTitle">Dashboard</h2>
+      </div>
+      <div class="top-actions">
+        <a href="/user/" target="_blank" class="btn btn-ghost btn-sm">Open User App →</a>
+        <button onclick="loadData()" class="btn btn-sm" style="background:#1A2B4A;color:#C9A86A;border:1px solid rgba(201,168,106,0.2)">Refresh</button>
+      </div>
+    </div>
+
+    <div style="padding:22px">
+      <!-- DASH -->
+      <div id="tab-dash">
+        <div class="stat-grid">
+          <div class="card stat"><div class="label">Total Users</div><div class="value" id="sUsers">—</div><div class="sub">Registered players</div></div>
+          <div class="card stat"><div class="label">Tournaments</div><div class="value" id="sTours">—</div><div class="sub">All time</div></div>
+          <div class="card stat"><div class="label">Total Joins</div><div class="value" id="sJoins">—</div><div class="sub">Entries sold</div></div>
+          <div class="card stat"><div class="label">Revenue (Entry)</div><div class="value" id="sRev">—</div><div class="sub">Gross collected</div></div>
+        </div>
+        <div class="card">
+          <h3 style="font-size:14px;margin-bottom:12px">Quick Actions</h3>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <button onclick="openTournamentModal()" class="btn btn-sm">+ Create Tournament</button>
+            <button onclick="switchTab('withdraws')" class="btn btn-ghost btn-sm">View Withdraws</button>
+            <button onclick="switchTab('users')" class="btn btn-ghost btn-sm">Manage Users</button>
+            <button onclick="switchTab('push')" class="btn" style="background:#F59E0B;color:#0B1426">🔔 Send Push Notification</button>
+          </div>
+        </div>
+        <div class="card" style="margin-top:14px;background:linear-gradient(135deg,#C9A86A 0%, #8B6F47 100%);border:none">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div><div style="font-weight:700;color:#0B1426">Push to All Users</div><div style="font-size:11px;color:rgba(11,20,38,0.7)">Send notification to every player's phone</div></div>
+            <button onclick="switchTab('push')" class="btn" style="background:#0B1426;color:#C9A86A">Send Push →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TOURNAMENTS -->
+      <div id="tab-tournaments" style="display:none">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px">
+          <div class="tabs">
+            <div class="tab active" onclick="filterTours('all',this)">All</div>
+            <div class="tab" onclick="filterTours('upcoming',this)">Upcoming</div>
+            <div class="tab" onclick="filterTours('ongoing',this)">Ongoing</div>
+            <div class="tab" onclick="filterTours('result',this)">Result</div>
+          </div>
+          <button onclick="openTournamentModal()" class="btn btn-sm">+ New Tournament</button>
+        </div>
+        <div class="card" style="padding:0;overflow:auto">
+          <table class="table">
+            <thead><tr><th>ID</th><th>Tournament</th><th>Entry</th><th>Prize</th><th>Slots</th><th>Time</th><th>Status</th><th>Room</th><th>Action</th></tr></thead>
+            <tbody id="tourRows"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- USERS -->
+      <div id="tab-users" style="display:none">
+        <div class="card" style="padding:0;overflow:auto">
+          <table class="table">
+            <thead><tr><th>ID</th><th>Phone</th><th>Username</th><th>Wallet</th><th>Referral</th><th>Joined</th><th>Action</th></tr></thead>
+            <tbody id="userRows"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- WITHDRAWS -->
+      <div id="tab-withdraws" style="display:none">
+        <div class="card" style="padding:0;overflow:auto">
+          <table class="table">
+            <thead><tr><th>ID</th><th>User</th><th>Amount</th><th>UPI ID</th><th>Status</th><th>Time</th><th>Action</th></tr></thead>
+            <tbody id="wdRows"></tbody>
+          </table>
+        </div>
+        <p style="font-size:11px;color:#64748B;margin-top:8px">Free mode: you transfer manually via PhonePe/GPay to user's UPI, then mark Approved with Txn ID. No auto payout fee.</p>
+      </div>
+
+      <!-- DEPOSITS / UTR -->
+      <div id="tab-deposits" style="display:none">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px">
+          <div class="card">
+            <h3 style="font-size:13px;margin-bottom:8px">Simulate Bank SMS (Test Fake UTR Fix)</h3>
+            <p style="font-size:11px;color:#94A3B8">For testing: Enter real bank SMS UTR+amount. Real setup: Install SMS Forwarder on phone linked to shubhamsehrawatoffical@oksbi, forward SMS to <code style="background:#0B1426;padding:2px 4px;border-radius:4px">POST /api/upi-sms-webhook</code></p>
+            <div class="form-group" style="margin-top:10px"><label>UTR (12 digits)</label><input id="simUtr" class="input" placeholder="e.g. 222222222222"></div>
+            <div class="form-group"><label>Amount</label><input id="simAmt" type="number" class="input" placeholder="e.g. 100"></div>
+            <button onclick="simulateSms()" class="btn btn-sm" style="width:100%">Simulate Bank SMS Received</button>
+          </div>
+          <div class="card">
+            <h3 style="font-size:13px;margin-bottom:8px">How Fake UTR is Now Blocked</h3>
+            <div style="font-size:11px;color:#94A3B8;line-height:1.6">
+              1. User pays via UPI -> gets 12-digit UTR<br>
+              2. User enters UTR -> status <b style="color:#F59E0B">pending</b> (NOT credited)<br>
+              3. Bank SMS arrives on your phone -> forwarded to <code style="background:#0B1426;padding:2px 4px;border-radius:4px">/api/upi-sms-webhook</code><br>
+              4. Backend matches UTR+amount -> auto-credits wallet<br>
+              5. Fake UTR (no bank SMS) stays pending forever -> not credited. Admin can reject.
+            </div>
+          </div>
+        </div>
+        <div class="card" style="padding:0;overflow:auto;margin-bottom:14px">
+          <div style="padding:12px;font-weight:600;font-size:13px">Pending Deposits (Screenshot uploaded, AI checking)</div>
+          <table class="table">
+            <thead><tr><th>Order ID</th><th>User</th><th>Amount</th><th>UTR</th><th>Screenshot</th><th>Status</th><th>Time</th><th>Action</th></tr></thead>
+            <tbody id="pendingRows"></tbody>
+          </table>
+        </div>
+        <div class="card" style="padding:0;overflow:auto">
+          <div style="padding:12px;font-weight:600;font-size:13px">Bank SMS Log (verified payments)</div>
+          <table class="table">
+            <thead><tr><th>UTR</th><th>Amount</th><th>Received At</th><th>Raw SMS</th></tr></thead>
+            <tbody id="smsRows"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- LEADERBOARD -->
+      <div id="tab-leaderboard" style="display:none">
+        <div class="card" style="padding:0;overflow:auto">
+          <div style="padding:14px;display:flex;justify-content:space-between;align-items:center"><h3 style="font-size:14px">Leaderboard - Top Players</h3><button onclick="loadLeaderboard()" class="btn btn-ghost btn-sm">Refresh</button></div>
+          <table class="table">
+            <thead><tr><th>Rank</th><th>Player</th><th>Phone</th><th>Tournaments</th><th>Kills</th><th>Winnings</th></tr></thead>
+            <tbody id="lbRows"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- PUSH -->
+      <div id="tab-push" style="display:none">
+        <div class="card" style="max-width:600px">
+          <h3 style="margin-bottom:12px">Send Push Notification (like Instagram DM)</h3>
+          <p style="font-size:11px;color:#94A3B8;margin-bottom:12px">Free in-app notification - appears on phone like DM. Choose All or Specific user.</p>
+          <div class="form-group"><label>Send To</label><select id="pushTarget" class="input" onchange="togglePushTarget()"><option value="all">All Users (Broadcast)</option><option value="specific">Specific User (DM like Instagram)</option></select></div>
+          <div class="form-group" id="pushUserGroup" style="display:none"><label>Select User</label><select id="pushUserSelect" class="input"></select><p style="font-size:10px;color:#64748B;margin-top:4px">Shows username + phone from Users list</p></div>
+          <div class="form-group"><label>Title</label><input id="pushTitle" class="input" placeholder="e.g. New Tournament Live!"></div>
+          <div class="form-group"><label>Message</label><textarea id="pushMsg" class="input" rows="3" placeholder="Free Fire Solo #5 is live - Entry ₹30, Prize ₹5000"></textarea></div>
+          <button onclick="sendPush()" class="btn" style="width:100%">Send Push to Phone</button>
+          <div id="pushHistory" style="margin-top:16px"></div>
+        </div>
+      </div>
+
+      <!-- SETTINGS -->
+      <div id="tab-settings" style="display:none">
+        <div class="card" style="max-width:600px">
+          <h3 style="margin-bottom:12px">Payment Settings</h3>
+          <div class="form-group"><label>Owner UPI ID (for collections)</label><input class="input" value="shubhamsehrawatoffical@oksbi" readonly><p style="font-size:11px;color:#64748B;margin-top:6px">Set in backend/server.js -> ADMIN_UPI. Free UPIPay intent uses this. 0% fee direct to bank.</p></div>
+          <div class="form-group"><label>App Name</label><input class="input" value="Real Play" readonly></div>
+          <div class="form-group"><label>Support WhatsApp</label><input id="setWa" class="input" placeholder="https://wa.me/..."></div>
+          <div style="background:#0B1426;border:1px solid #1E3358;border-radius:10px;padding:12px;margin-top:12px">
+            <div style="font-size:12px;font-weight:600;margin-bottom:6px">Free Gateway Status</div><div style="font-size:12px;color:#10B981">✓ UPIPay 0% Active - uses direct UPI intent `upi://pay?pa=...` — no Razorpay/Cashfree needed for collections</div>
+            <div style="font-size:11px;color:#94A3B8;margin-top:6px">Cards not supported in free mode. Add Razorpay later if needed.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TOUR MODAL -->
+<div id="tourModal" class="modal">
+  <div class="modal-box">
+    <h3 id="tourModalTitle" style="margin-bottom:16px">Create Tournament</h3>
+    <div class="form-grid">
+      <div class="form-group"><label>Title</label><input id="fTitle" class="input" placeholder="Free Fire Solo #5"></div>
+      <div class="form-group"><label>Game</label><select id="fGame" class="input"><option>Free Fire</option><option>BGMI</option><option>Ludo</option><option>Call of Duty</option></select></div>
+      <div class="form-group"><label>Entry Fee (Rs)</label><input id="fEntry" type="number" class="input" value="30"></div>
+      <div class="form-group"><label>Prize Pool (Rs)</label><input id="fPrize" type="number" class="input" value="2500"></div>
+      <div class="form-group"><label>Per Kill (Rs)</label><input id="fKill" type="number" class="input" value="20"></div>
+      <div class="form-group"><label>Type</label><select id="fType" class="input"><option>Solo</option><option>Duo</option><option>Squad</option></select></div>
+      <div class="form-group"><label>Map</label><select id="fMap" class="input"><option>Bermuda</option><option>Purgatory</option><option>Kalahari</option><option>Erangel</option></select></div>
+      <div class="form-group"><label>Slots</label><input id="fSlots" type="number" class="input" value="48"></div>
+      <div class="form-group" style="grid-column:span 2"><label>Match Time (YYYY-MM-DD HH:MM:SS)</label><input id="fTime" class="input" placeholder="2026-09-05 18:00:00"></div>
+      <div class="form-group"><label>Status</label><select id="fStatus" class="input"><option>upcoming</option><option>ongoing</option><option>result</option></select></div>
+      <div class="form-group"><label>Room ID</label><input id="fRoom" class="input" placeholder="Only show to joined users"></div>
+      <div class="form-group" style="grid-column:span 2"><label>Room Password</label><input id="fPass" class="input" placeholder="Hidden until match time"></div>
+    </div>
+    <div style="display:flex;gap:10px;margin-top:16px">
+      <button onclick="saveTournament()" class="btn" style="flex:1">Save Tournament</button>
+      <button onclick="closeTournamentModal()" class="btn btn-ghost" style="flex:1">Cancel</button>
+    </div>
+    <input type="hidden" id="fId">
+  </div>
+</div>
+
+<script>
+const API = location.origin;
+let token = localStorage.getItem('rp_admin_token');
+let tours = [];
+let curFilter='all';
+
+function showLogin(){ document.getElementById('loginView').style.display='flex'; document.getElementById('appView').classList.remove('active'); }
+function showApp(){ document.getElementById('loginView').style.display='none'; document.getElementById('appView').classList.add('active'); loadData(); }
+
+if(token) showApp(); else showLogin();
+
+async function adminLogin(){
+  const u=document.getElementById('aUser').value, p=document.getElementById('aPass').value;
+  const r=await fetch(API+'/api/admin/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:u,password:p})});
+  const j=await r.json();
+  if(j.error){ document.getElementById('loginErr').style.display='block'; document.getElementById('loginErr').innerText=j.error; return; }
+  localStorage.setItem('rp_admin_token', j.token); token=j.token; showApp();
+}
+function logout(){ localStorage.removeItem('rp_admin_token'); showLogin(); }
+
+function switchTab(t){
+  document.querySelectorAll('.nav-item').forEach((el,i)=>{
+    const names=['dash','tournaments','users','withdraws','deposits','leaderboard','push','settings'];
+    el.classList.toggle('active', names[i]===t);
+  });
+  ['dash','tournaments','users','withdraws','deposits','leaderboard','push','settings'].forEach(x=>document.getElementById('tab-'+x).style.display = x===t?'block':'none');
+  document.getElementById('pageTitle').innerText = {dash:'Dashboard',tournaments:'Tournaments',users:'Users',withdraws:'Withdraw Requests',deposits:'Deposits / UTR',leaderboard:'Leaderboard',push:'Push Notification',settings:'Settings'}[t];
+  if(t==='tournaments') renderTours();
+  if(t==='users') loadUsers();
+  if(t==='withdraws') loadWithdraws();
+  if(t==='deposits') loadDeposits();
+  if(t==='leaderboard') loadLeaderboard();
+  if(t==='push') loadPushHistory();
+  document.getElementById('sidebar').classList.remove('open');
+}
+
+async function loadData(){
+  try{
+    const h={Authorization:'Bearer '+token};
+    const s=await fetch(API+'/api/admin/stats',{headers:h}).then(r=>r.json());
+    document.getElementById('sUsers').innerText=s.users;
+    document.getElementById('sTours').innerText=s.tournaments;
+    document.getElementById('sJoins').innerText=s.joins;
+    document.getElementById('sRev').innerText='₹'+s.revenue;
+    const t=await fetch(API+'/api/admin/tournaments',{headers:h}).then(r=>r.json());
+    tours=t; renderTours();
+  }catch(e){ if(e.message.includes('401')) logout(); }
+}
+
+function renderTours(){
+  const body=document.getElementById('tourRows');
+  let list=tours;
+  if(curFilter!=='all') list=list.filter(x=>x.status===curFilter);
+  body.innerHTML = list.map(t=>`
+    <tr>
+      <td>#${t.id}</td>
+      <td><div style="font-weight:600">${t.title}</div><div style="font-size:11px;color:#64748B">${t.game} • ${t.match_type} • ${t.map}</div></td>
+      <td>₹${t.entry_fee}</td>
+      <td style="color:#C9A86A;font-weight:600">₹${t.prize_pool}</td>
+      <td>${t.slots_joined}/${t.slots_total}</td>
+      <td style="font-size:11px">${t.match_time}</td>
+      <td><span class="badge b-${t.status}">${t.status}</span></td>
+      <td style="font-size:11px">${t.room_id? t.room_id+' / '+t.room_password : '<span style="color:#64748B">Not set</span>'}</td>
+      <td style="display:flex;gap:4px;flex-wrap:wrap">
+        <button onclick="editTour(${t.id})" class="btn btn-ghost btn-sm" style="padding:4px 8px">Edit</button>
+        ${t.status==='ongoing' ? `<button onclick="endTour(${t.id})" class="btn btn-sm" style="padding:4px 8px;background:#F59E0B;color:#0B1426">End</button>` : ''}
+        <button onclick="delTour(${t.id})" class="btn btn-ghost btn-sm" style="padding:4px 8px;color:#EF4444">Del</button>
+      </td>
+    </tr>
+  `).join('') || '<tr><td colspan=9 style="text-align:center;color:#64748B;padding:20px">No tournaments</td></tr>';
+}
+async function endTour(id){
+  if(!confirm('End ongoing tournament #'+id+' and move to Result?')) return;
+  const r=await fetch(API+'/api/admin/tournaments/'+id+'/end',{method:'POST',headers:{Authorization:'Bearer '+token}});
+  const j=await r.json(); alert(j.error||j.message); if(j.success) loadData();
+}
+
+function filterTours(f, el){
+  curFilter=f;
+  document.querySelectorAll('#tab-tournaments .tab').forEach(x=>x.classList.remove('active'));
+  el.classList.add('active'); renderTours();
+}
+
+function openTournamentModal(){
+  document.getElementById('fId').value='';
+  document.getElementById('tourModalTitle').innerText='Create Tournament';
+  ['fTitle','fEntry','fPrize','fKill','fSlots','fTime','fRoom','fPass'].forEach(id=>document.getElementById(id).value=id==='fEntry'?30:id==='fPrize'?2500:id==='fKill'?20:id==='fSlots'?48:'');
+  document.getElementById('fGame').value='Free Fire';
+  document.getElementById('fType').value='Solo';
+  document.getElementById('fMap').value='Bermuda';
+  document.getElementById('fStatus').value='upcoming';
+  document.getElementById('tourModal').classList.add('active');
+}
+function editTour(id){
+  const t=tours.find(x=>x.id===id);
+  document.getElementById('fId').value=t.id;
+  document.getElementById('fTitle').value=t.title;
+  document.getElementById('fGame').value=t.game;
+  document.getElementById('fEntry').value=t.entry_fee;
+  document.getElementById('fPrize').value=t.prize_pool;
+  document.getElementById('fKill').value=t.per_kill;
+  document.getElementById('fType').value=t.match_type;
+  document.getElementById('fMap').value=t.map;
+  document.getElementById('fSlots').value=t.slots_total;
+  document.getElementById('fTime').value=t.match_time;
+  document.getElementById('fStatus').value=t.status;
+  document.getElementById('fRoom').value=t.room_id||'';
+  document.getElementById('fPass').value=t.room_password||'';
+  document.getElementById('tourModalTitle').innerText='Edit Tournament';
+  document.getElementById('tourModal').classList.add('active');
+}
+function closeTournamentModal(){ document.getElementById('tourModal').classList.remove('active'); }
+
+async function saveTournament(){
+  const id=document.getElementById('fId').value;
+  const body={
+    title:document.getElementById('fTitle').value,
+    game:document.getElementById('fGame').value,
+    entry_fee:+document.getElementById('fEntry').value,
+    prize_pool:+document.getElementById('fPrize').value,
+    per_kill:+document.getElementById('fKill').value,
+    match_type:document.getElementById('fType').value,
+    map:document.getElementById('fMap').value,
+    slots_total:+document.getElementById('fSlots').value,
+    match_time:document.getElementById('fTime').value || new Date(Date.now()+3600000*2).toISOString().slice(0,19).replace('T',' '),
+    status:document.getElementById('fStatus').value,
+    room_id:document.getElementById('fRoom').value,
+    room_password:document.getElementById('fPass').value
+  };
+  if(!body.title) return alert('Title required');
+  const url = id ? API+'/api/admin/tournaments/'+id : API+'/api/admin/tournaments';
+  const method = id ? 'PUT' : 'POST';
+  const r=await fetch(url,{method,headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify(body)});
+  const j=await r.json();
+  if(j.error) return alert(j.error);
+  closeTournamentModal(); loadData();
+}
+async function delTour(id){
+  if(!confirm('Delete tournament #'+id+'?')) return;
+  await fetch(API+'/api/admin/tournaments/'+id,{method:'DELETE',headers:{Authorization:'Bearer '+token}});
+  loadData();
+}
+
+async function loadUsers(){
+  const rows=await fetch(API+'/api/admin/users',{headers:{Authorization:'Bearer '+token}}).then(r=>r.json());
+  document.getElementById('userRows').innerHTML = rows.map(u=>`
+    <tr style="${u.banned?'background:rgba(239,68,68,0.08)':''}">
+      <td>#${u.id}</td>
+      <td>${u.phone} ${u.banned?'<span class="badge" style="background:rgba(239,68,68,0.2);color:#EF4444;border-color:rgba(239,68,68,0.3)">BANNED</span>':''}</td>
+      <td>${u.username}<div style="font-size:10px;color:#64748B">Kills:${u.total_kills||0} Wins:₹${(u.total_winnings||0).toFixed(0)}</div></td>
+      <td style="color:#C9A86A;font-weight:600">₹${u.wallet_balance.toFixed(2)}</td>
+      <td style="font-size:11px">${u.referral_code}</td>
+      <td style="font-size:11px;color:#64748B">${u.created_at}</td>
+      <td style="display:flex;gap:4px;flex-wrap:wrap">
+        <button onclick="viewUser(${u.id})" class="btn btn-ghost btn-sm" style="padding:4px 8px">View</button>
+        ${u.banned ? `<button onclick="unbanUser(${u.id})" class="btn btn-sm" style="padding:4px 8px;background:#10B981;color:#fff">Unban</button>` : `<button onclick="banUser(${u.id})" class="btn btn-sm" style="padding:4px 8px;background:#EF4444;color:#fff">Ban</button>`}
+      </td>
+    </tr>
+  `).join('') || '<tr><td colspan=7 style="text-align:center;color:#64748B">No users</td></tr>';
+}
+async function viewUser(id){
+  const d=await fetch(API+'/api/admin/users/'+id+'/details',{headers:{Authorization:'Bearer '+token}}).then(r=>r.json());
+  if(d.error) return alert(d.error);
+  const u=d.user;
+  alert(`User #${u.id}\nPhone: ${u.phone}\nUsername: ${u.username}\nWallet: ₹${u.wallet_balance}\nBanned: ${u.banned?'Yes - '+u.ban_reason:'No'}\nReferral: ${u.referral_code}\nJoins: ${d.joins.length}\nTransactions: ${d.tx.length}\nWithdraws: ${d.withdraws.length}\n\nCheck console for full data.`);
+  console.log('User details', d);
+}
+async function banUser(id){
+  const reason=prompt('Ban reason for user #'+id+':', 'Cheating / Hacking detected');
+  if(reason===null) return;
+  await fetch(API+'/api/admin/users/'+id+'/ban',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify({reason})});
+  loadUsers();
+}
+async function unbanUser(id){
+  if(!confirm('Unban user #'+id+'?')) return;
+  await fetch(API+'/api/admin/users/'+id+'/unban',{method:'POST',headers:{Authorization:'Bearer '+token}});
+  loadUsers();
+}
+
+async function loadWithdraws(){
+  const rows=await fetch(API+'/api/admin/withdraws',{headers:{Authorization:'Bearer '+token}}).then(r=>r.json());
+  document.getElementById('wdRows').innerHTML = rows.map(w=>`
+    <tr>
+      <td>#${w.id}</td><td>${w.phone}</td><td style="font-weight:600">₹${w.amount}</td>
+      <td style="font-size:12px">${w.upi_id}</td>
+      <td><span class="badge ${w.status==='pending'?'b-upcoming':w.status==='approved'?'b-ongoing':'b-result'}" style="${w.status==='approved'?'background:rgba(16,185,129,0.15);color:#34D399':''}">${w.status}</span></td>
+      <td style="font-size:11px">${w.created_at}</td>
+      <td>
+        ${w.status==='pending'? `<button onclick="wdAction(${w.id},'approved')" class="btn btn-sm" style="padding:4px 8px;background:#10B981;color:#fff">Approve</button> <button onclick="wdAction(${w.id},'rejected')" class="btn btn-ghost btn-sm" style="padding:4px 8px;color:#EF4444">Reject</button>` : (w.admin_txn_id||w.admin_note||'—')}
+      </td>
+    </tr>
+  `).join('') || '<tr><td colspan=7 style="text-align:center;color:#64748B">No withdraw requests</td></tr>';
+}
+async function wdAction(id,status){
+  const txn = status==='approved' ? prompt('Enter your UPI Transaction ID after you paid manually:') : null;
+  if(status==='approved' && !txn) return;
+  await fetch(API+'/api/admin/withdraws/'+id+'/action',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify({status, admin_txn_id:txn||'', admin_note:status==='approved'?'Paid via shubhamsehrawatoffical@oksbi':'Rejected'})});
+  loadWithdraws();
+}
+
+async function loadDeposits(){
+  const h={Authorization:'Bearer '+token};
+  const pend=await fetch(API+'/api/admin/pending-orders',{headers:h}).then(r=>r.json());
+  document.getElementById('pendingRows').innerHTML = pend.map(p=>`
+    <tr>
+      <td style="font-size:11px">${p.order_id}</td>
+      <td>${p.phone}</td>
+      <td>₹${p.amount}</td>
+      <td style="font-size:11px">${p.utr||'<span style="color:#64748B">no UTR</span>'}</td>
+      <td style="font-size:11px">${p.screenshot_url ? `<a href="${p.screenshot_url}" target="_blank" style="color:#C9A86A">View 📸</a>` : '<span style="color:#64748B">no screenshot</span>'}</td>
+      <td><span class="badge b-upcoming">${p.status}</span></td>
+      <td style="font-size:11px">${p.created_at}</td>
+      <td><button onclick="verifyPending(${p.id})" class="btn btn-sm" style="padding:4px 8px;background:#10B981;color:#fff">Verify</button></td>
+    </tr>
+  `).join('') || '<tr><td colspan=8 style="text-align:center;color:#64748B">No pending deposits</td></tr>';
+  const sms=await fetch(API+'/api/admin/bank-sms',{headers:h}).then(r=>r.json());
+  document.getElementById('smsRows').innerHTML = sms.map(s=>`
+    <tr><td style="font-family:monospace">${s.utr}</td><td>₹${s.amount}</td><td style="font-size:11px">${s.received_at}</td><td style="font-size:11px;max-width:300px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${s.raw_sms}</td></tr>
+  `).join('') || '<tr><td colspan=4 style="text-align:center;color:#64748B">No bank SMS yet. Install SMS Forwarder on phone.</td></tr>';
+}
+async function simulateSms(){
+  const utr=document.getElementById('simUtr').value.trim(), amount=+document.getElementById('simAmt').value;
+  if(!/^[0-9]{12}$/.test(utr) || !amount) return alert('Enter 12-digit UTR and amount');
+  const r=await fetch(API+'/api/admin/simulate-bank-sms',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify({utr, amount})});
+  const j=await r.json(); alert(j.error||j.message); loadDeposits(); loadData();
+}
+async function verifyPending(id){
+  if(!confirm('Manually verify pending deposit #'+id+'? Only if you saw payment in bank.')) return;
+  const r=await fetch(API+'/api/admin/verify-order-manual/'+id,{method:'POST',headers:{Authorization:'Bearer '+token}});
+  const j=await r.json(); alert(j.error||'Verified'); loadDeposits();
+}
+async function loadLeaderboard(){
+  const h={Authorization:'Bearer '+token};
+  const rows=await fetch(API+'/api/leaderboard',{headers:h}).then(r=>r.json());
+  document.getElementById('lbRows').innerHTML = rows.map((r,i)=>`
+    <tr><td>#${i+1}</td><td>${r.username||r.phone}</td><td style="font-size:12px">${r.phone}</td><td>${r.tournaments_played}</td><td>${r.total_kills}</td><td style="color:#C9A86A;font-weight:700">₹${Number(r.total_winnings).toFixed(0)}</td></tr>
+  `).join('') || '<tr><td colspan=6 style="text-align:center;color:#64748B">No data yet - play tournaments to rank</td></tr>';
+}
+async function sendPush(){
+  const title=document.getElementById('pushTitle').value.trim(), message=document.getElementById('pushMsg').value.trim();
+  if(!title || !message) return alert('Title and message required');
+  const r=await fetch(API+'/api/admin/notifications',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify({title, message})});
+  const j=await r.json(); alert(j.error||'Push sent to all users'); document.getElementById('pushTitle').value=''; document.getElementById('pushMsg').value=''; loadPushHistory();
+}
+async function loadPushHistory(){
+  const rows=await fetch(API+'/api/notifications').then(r=>r.json());
+  const el=document.getElementById('pushHistory');
+  if(!el) return;
+  el.innerHTML = '<div style="font-size:11px;color:#94A3B8;margin-bottom:6px">Recent notifications (also in user app bell)</div>' + rows.map(n=>`
+    <div style="background:#0B1426;border:1px solid #1E3358;border-radius:10px;padding:10px;margin-bottom:8px"><div style="font-weight:600;font-size:12px">${n.title}</div><div style="font-size:11px;color:#94A3B8;margin-top:2px">${n.message}</div><div style="font-size:10px;color:#64748B;margin-top:4px">${n.created_at}</div></div>
+  `).join('') || '<div style="font-size:11px;color:#64748B">No notifications yet</div>';
+}
+</script>
+</body>
+</html>

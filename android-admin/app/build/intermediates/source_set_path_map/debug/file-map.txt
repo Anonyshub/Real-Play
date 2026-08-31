@@ -1,0 +1,7 @@
+com.realplay.admin.app-pngs-0 E:\PlayClashClone\android-admin\app\build\generated\res\pngs\debug
+com.realplay.admin.app-resValues-1 E:\PlayClashClone\android-admin\app\build\generated\res\resValues\debug
+com.realplay.admin.app-packageDebugResources-2 E:\PlayClashClone\android-admin\app\build\intermediates\incremental\debug\packageDebugResources\merged.dir
+com.realplay.admin.app-packageDebugResources-3 E:\PlayClashClone\android-admin\app\build\intermediates\incremental\debug\packageDebugResources\stripped.dir
+com.realplay.admin.app-merged_res-4 E:\PlayClashClone\android-admin\app\build\intermediates\merged_res\debug
+com.realplay.admin.app-debug-5 E:\PlayClashClone\android-admin\app\src\debug\res
+com.realplay.admin.app-main-6 E:\PlayClashClone\android-admin\app\src\main\res
