@@ -3,7 +3,7 @@ services:
     name: realplay
     env: node
     plan: free
-    buildCommand: npm install
+    buildCommand: npm ci --build-from-source && npm rebuild sqlite3 --build-from-source
     startCommand: node backend/server.js
     envVars:
       - key: NODE_ENV
@@ -12,4 +12,8 @@ services:
         generateValue: true
       - key: DATABASE_PATH
         value: /tmp/database.db
+      - key: NODE_VERSION
+        value: 18.20.8
     healthCheckPath: /api/health
+    autoDeploy: true
+    branch: main
